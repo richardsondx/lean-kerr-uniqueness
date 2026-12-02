@@ -17,7 +17,7 @@ This project is part of [Physics in Lean](https://github.com/richardsondx/physic
 | --- |
 | Mathlib gives the base: manifolds, analysis, and algebra. This project builds on that base. |
 | **THIS PROJECT** |
-| A Tier 1 pilot. It builds on Mathlib v4.36.0. It states its problems at the level of recorded numbers: mass and spin. It does not import the floor repo. GAP.md item G2 names the floor result it uses as background. |
+| A Tier 1 pilot. It builds on Mathlib v4.36.0. It states its problems at the level of recorded numbers: mass and spin. It does not import the floor repo. GAP.md item G2 names the floor result as background, and it is not imported or used. |
 | **ADJACENT** · [Physlib](https://github.com/leanprover-community/physlib) → · [CSLib](https://github.com/leanprover/cslib) → |
 | Physlib is the community physics library in Lean. CSLib is the community computer science library in Lean. This project is separate from both. |
 
@@ -51,9 +51,9 @@ Seventeen named theorems, all inside the axiom allowlist. Each one depends on ex
 
 Three statements sit in the same file, stated and not proved:
 
-- `KerrUniquenessStatement`: the Kerr uniqueness theorem, the statement class of PC-000016 and PC-000017.
-- `SchwarzschildUniquenessStatement`: the Schwarzschild uniqueness theorem.
-- `NearHorizonClassificationStatement`: the near-horizon classification, the statement class of PC-000019.
+- `KerrUniquenessStatement`: a recorded schema form of the Kerr uniqueness statement over Kerr parameter data, for the stationary axisymmetric class, the statement class of PC-000016. PC-000017 is the wider stationary-only class and stays a named gap. The field-level statement over an arbitrary admissible spacetime is the gap in GAP.md.
+- `SchwarzschildUniquenessStatement`: a recorded schema form of the Schwarzschild uniqueness statement over Kerr parameter data. The field-level statement over an arbitrary static spacetime is the gap in GAP.md.
+- `NearHorizonClassificationStatement`: the near-horizon classification with the axisymmetry hypothesis, the statement class of PC-000019.
 
 Lean exits 0, no sorry, no admit.
 

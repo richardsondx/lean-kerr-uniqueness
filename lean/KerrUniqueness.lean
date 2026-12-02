@@ -12,9 +12,10 @@ its first steps.
 
 The Kerr uniqueness theorem says that a stationary, axisymmetric,
 asymptotically flat vacuum black hole with a connected,
-nondegenerate horizon is a Kerr black hole. Carter reduced the
-problem to the axisymmetric case. Robinson proved the vacuum
-uniqueness in 1975. The Kerr family itself is fixed by two numbers:
+nondegenerate horizon is a Kerr black hole. The axisymmetric
+case is Carter's. The reduction from stationary to axisymmetric
+is a separate rigidity step, and GAP item G4 names that step.
+Robinson proved the vacuum uniqueness in 1975. The Kerr family itself is fixed by two numbers:
 the mass M and the spin parameter a, with a^2 <= M^2.
 
 The OpenRSI problems this library states:
@@ -212,51 +213,70 @@ theorem area_of_zero_spin (k : KerrSolution) (ha : k.a = 0) :
   rw [area_eq k, rPlus_of_zero_spin k ha]
   ring
 
-/-- The Kerr uniqueness theorem, as a statement. `IsKerrFamily k`
+/-- A recorded schema form of the Kerr uniqueness statement,
+over Kerr parameter data. `KerrSolution` records only the mass
+`M` and the spin parameter `a`. The predicates `IsKerrFamily`
+and `IsAdmissibleBH` are free parameters of this definition.
+So this definition does not state the field-level theorem about
+an arbitrary admissible spacetime. That field-level statement
+is the gap named in GAP items G1 and G4. `IsKerrFamily k`
 records that the spacetime with recorded data `k` is isometric to
 a member of the Kerr family. `IsAdmissibleBH k` records that the
 spacetime is stationary, axisymmetric, asymptotically flat,
-vacuum, and has a connected nondegenerate horizon. The
-field-level predicates are GAP items G1 and G4. This file does
-not prove this statement. This is the statement class of Commons
-PC-000016 and PC-000017. Source: Robinson, A simple proof of the
-generalisation of Israel's theorem, Gen. Relativ. Gravit. 8
-(1977), and Commun. Math. Phys. 172 (1995) for the smooth form;
-Carter, Axisymmetric black hole has only two degrees of freedom,
-Phys. Rev. Lett. 26 (1971). -/
+vacuum, and has a connected nondegenerate horizon. The stated
+class is the stationary axisymmetric class, the statement class
+of Commons PC-000016. Commons PC-000017 is the stationary-only
+class. That class is wider, and it stays a named gap in GAP
+item G4. The smooth class of PC-000016 is open. This file does
+not prove this statement. Source for the axisymmetric case:
+Robinson, vacuum Kerr uniqueness (1975); Carter, Axisymmetric
+black hole has only two degrees of freedom, Phys. Rev. Lett.
+26 (1971). -/
 def KerrUniquenessStatement
     (IsKerrFamily : KerrSolution → Prop)
     (IsAdmissibleBH : KerrSolution → Prop) : Prop :=
   ∀ k : KerrSolution, IsAdmissibleBH k → IsKerrFamily k
 
-/-- The Schwarzschild uniqueness theorem, as a statement. A
+/-- A recorded schema form of the Schwarzschild uniqueness
+statement, over Kerr parameter data. `KerrSolution` records
+only the mass `M` and the spin parameter `a`. The predicates
+`IsSchwarzschild` and `IsStaticAdmissible` are free parameters
+of this definition. So this definition does not state the
+field-level theorem about an arbitrary static spacetime. That
+field-level statement is the gap named in GAP item G6. A
 static, asymptotically flat vacuum black hole is Schwarzschild.
 `IsSchwarzschild k` records that the spacetime is isometric to
 Schwarzschild. `IsStaticAdmissible k` records the static class.
 This file does not prove this statement. Source: Israel, Event
 horizons in static vacuum black-hole space-times, Phys. Rev. 164
-(1967); Bunting and Masood-ul-Alam, Nonexistence of multiple
-black holes in asymptotically Euclidean static vacuum data,
-Gen. Relativ. Gravit. 19 (1987). -/
+(1967); Robinson, A simple proof of the generalisation of
+Israel's theorem, Gen. Relativ. Gravit. 8 (1977); Bunting and
+Masood-ul-Alam, Nonexistence of multiple black holes in
+asymptotically Euclidean static vacuum data, Gen. Relativ.
+Gravit. 19 (1987). -/
 def SchwarzschildUniquenessStatement
     (IsSchwarzschild : KerrSolution → Prop)
     (IsStaticAdmissible : KerrSolution → Prop) : Prop :=
   ∀ k : KerrSolution, IsStaticAdmissible k → IsSchwarzschild k
 
 /-- The near-horizon classification, as a statement. The
-near-horizon geometry of an extremal black hole in the recorded
-class is the near-horizon geometry of extremal Kerr.
-`HasNearHorizonLimit k` and `IsKerrNearHorizon k` are recorded
-predicates. The field-level predicates are GAP item G5. This
-file does not prove this statement. This is the statement class
-of Commons PC-000019. Source: Kunduri, Lucietti, and Reall,
-Near-horizon classification for extremal black holes, in the
-line of Astefanesei, Goldstein, Jena, Sen, and Trivedi (2006). -/
+near-horizon geometry of an extremal, axisymmetric black hole
+in the recorded class is the near-horizon geometry of extremal
+Kerr. The axisymmetry hypothesis is part of the statement, as
+in the Kunduri and Lucietti class. `Axisymmetric k` records
+that hypothesis. `HasNearHorizonLimit k` and
+`IsKerrNearHorizon k` are recorded predicates. The field-level
+predicates are GAP item G5. This file does not prove this
+statement. This is the statement class of Commons PC-000019.
+Source: Kunduri and Lucietti, A classification of near-horizon
+geometries of extremal vacuum black holes, J. Math. Phys. 50
+(2009). -/
 def NearHorizonClassificationStatement
+    (Axisymmetric : KerrSolution → Prop)
     (HasNearHorizonLimit : KerrSolution → Prop)
     (IsKerrNearHorizon : KerrSolution → Prop) : Prop :=
-  ∀ k : KerrSolution, Extremal k → HasNearHorizonLimit k →
-    IsKerrNearHorizon k
+  ∀ k : KerrSolution, Extremal k → Axisymmetric k →
+    HasNearHorizonLimit k → IsKerrNearHorizon k
 
 end KerrUniqueness
 
